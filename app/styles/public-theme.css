@@ -1,0 +1,23 @@
+:root {
+  --public-primary: #6d28d9;
+  --public-primary-hover: #5b21b6;
+  --public-primary-soft: #f5f3ff;
+  --public-primary-border: #ddd6fe;
+  --public-primary-muted: #c4b5fd;
+  --public-accent: #f59e0b;
+  --public-accent-soft: #fffbeb;
+  --public-accent-text: #92400e;
+  --public-success: #059669;
+  --public-success-soft: #ecfdf5;
+  --public-ink: #111827;
+  --public-ink-soft: #1f1147;
+  --public-text: #111827;
+  --public-muted: #6b7280;
+  --public-muted-dark: #a78bfa;
+  --public-surface: #ffffff;
+  --public-surface-subtle: #faf9ff;
+  --public-border: #e5e7eb;
+  --public-border-strong: #ddd6fe;
+  --public-footer-link: #c4b5fd;
+  --public-hero-gradient: linear-gradient(145deg, #1f1147 0%, #4c1d95 52%, #6d28d9 100%);
+}

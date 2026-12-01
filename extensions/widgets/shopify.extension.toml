@@ -1,0 +1,9 @@
+name = "widgets"
+type = "theme"
+uid = "35b372b8-e5d7-81eb-c3d7-dea12634b8c97c864dfc"
+
+
+[[extensions]]
+type = "theme"
+name = "Spark Reviews Widgets"
+handle = "spark-reviews-widgets"

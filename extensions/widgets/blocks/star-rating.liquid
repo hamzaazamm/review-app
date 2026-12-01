@@ -1,0 +1,71 @@
+{% assign widget_styles = shop.metafields['$app:spark-reviews']['widget_styles_star_rating'] %}
+{% assign spark_star_color = widget_styles.value.starColor | default: '#f5a623' %}
+{% assign spark_empty_star_color = widget_styles.value.emptyStarColor | default: '#d8dde3' %}
+{% assign spark_text_color = widget_styles.value.textColor | default: '#1a1a1a' %}
+{% assign spark_rating_text_color = widget_styles.value.ratingTextColor | default: spark_text_color %}
+{% assign spark_count_text_color = widget_styles.value.countTextColor | default: spark_text_color %}
+
+{% assign widget_behavior = shop.metafields['$app:spark-reviews']['widget_behavior_star_rating'] %}
+{% assign spark_visibility_mode = widget_behavior.value.visibilityMode | default: 'hide_when_no_reviews' %}
+{% assign spark_star_count = widget_behavior.value.starCount | default: 5 %}
+{% assign spark_star_size = widget_behavior.value.starSize | default: 18 %}
+{% assign spark_count_size = widget_behavior.value.countSize | default: 13 %}
+{% assign spark_count_format = widget_behavior.value.countFormat | default: 'short' %}
+{% assign spark_alignment = widget_behavior.value.alignment | default: 'left' %}
+{% assign spark_layout = widget_behavior.value.layout | default: 'inline' %}
+{% assign spark_gap = widget_behavior.value.gap | default: 6 %}
+{% assign spark_empty_state_text = widget_behavior.value.emptyStateText | default: 'No reviews yet' %}
+{% assign spark_click_behavior = widget_behavior.value.clickBehavior | default: 'none' %}
+{% assign spark_show_count_raw = widget_behavior.value.showCount %}
+{% assign spark_show_rating_raw = widget_behavior.value.showRatingValue %}
+
+{% if spark_show_count_raw == false %}
+  {% assign spark_show_count = false %}
+{% else %}
+  {% assign spark_show_count = true %}
+{% endif %}
+
+{% if spark_show_rating_raw == false %}
+  {% assign spark_show_rating = false %}
+{% else %}
+  {% assign spark_show_rating = true %}
+{% endif %}
+
+{% assign spark_block_id = 'spark-star-rating-' | append: block.id %}
+
+<div class="rr-star-badge-wrap rr-star-badge-wrap--{{ spark_alignment }}" {{ block.shopify_attributes }}>
+  <div
+    id="{{ spark_block_id }}"
+    class="rr-star-badge rr-star-badge--{{ spark_layout }}"
+    data-loaded="false"
+    data-product-id="{{ product.id }}"
+    data-shop="{{ shop.permanent_domain }}"
+    data-visibility-mode="{{ spark_visibility_mode }}"
+    data-star-count="{{ spark_star_count }}"
+    data-show-rating-value="{{ spark_show_rating }}"
+    data-show-count="{{ spark_show_count }}"
+    data-count-format="{{ spark_count_format }}"
+    data-empty-state-text="{{ spark_empty_state_text | escape }}"
+    data-click-behavior="{{ spark_click_behavior }}"
+    style="--rr-star-color: {{ spark_star_color }}; --rr-empty-star-color: {{ spark_empty_star_color }}; --rr-rating-text-color: {{ spark_rating_text_color }}; --rr-count-text-color: {{ spark_count_text_color }}; --rr-star-size: {{ spark_star_size }}px; --rr-count-size: {{ spark_count_size }}px; --rr-gap: {{ spark_gap }}px;"
+  >
+    <span class="rr-stars-row">
+      <span class="rr-stars" aria-hidden="true">
+        <span class="rr-stars-filled" style="width: 0%"></span>
+        <span class="rr-stars-empty"></span>
+      </span>
+      <span class="rr-rating"></span>
+    </span>
+    <span class="rr-count"></span>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Star Rating Badge",
+  "target": "section",
+  "stylesheet": "star-rating.css",
+  "javascript": "star-rating.js",
+  "settings": []
+}
+{% endschema %}

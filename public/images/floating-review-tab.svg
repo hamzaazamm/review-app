@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200">
+  <defs>
+    <path id="s" d="M0-7 1.8-2.4 6.7-2.2 2.8 0.9 4.1 5.7 0 3-4.1 5.7-2.8 0.9-6.7-2.2-1.8-2.4Z"/>
+  </defs>
+
+  <rect width="400" height="200" fill="#f6f6f7"/>
+
+  <!-- Browser window -->
+  <rect x="16" y="14" width="290" height="172" rx="8" fill="#fff" stroke="#e1e3e5" stroke-width="1"/>
+
+  <!-- Browser toolbar -->
+  <rect x="16" y="14" width="290" height="30" rx="8" fill="#f6f6f7" stroke="#e1e3e5" stroke-width="1"/>
+  <rect x="16" y="34" width="290" height="10" fill="#f6f6f7"/>
+  <circle cx="34" cy="29" r="5" fill="#ffbcbc"/>
+  <circle cx="50" cy="29" r="5" fill="#ffe5a0"/>
+  <circle cx="66" cy="29" r="5" fill="#b5ead7"/>
+  <rect x="82" y="22" width="156" height="14" rx="7" fill="#e1e3e5"/>
+
+  <!-- Page content -->
+  <rect x="32" y="56" width="120" height="11" rx="5" fill="#303030"/>
+  <rect x="32" y="76" width="242" height="7" rx="3" fill="#e1e3e5"/>
+  <rect x="32" y="90" width="210" height="7" rx="3" fill="#e1e3e5"/>
+  <rect x="32" y="104" width="228" height="7" rx="3" fill="#e1e3e5"/>
+  <rect x="32" y="118" width="180" height="7" rx="3" fill="#e1e3e5"/>
+  <rect x="32" y="140" width="80" height="26" rx="5" fill="#303030"/>
+  <rect x="120" y="140" width="80" height="26" rx="5" fill="#f6f6f7" stroke="#e1e3e5" stroke-width="1"/>
+
+  <!-- Floating tab (right edge, slightly overlapping) -->
+  <rect x="282" y="72" width="102" height="56" rx="10" fill="#1a1a1a"/>
+
+  <!-- Tab stars -->
+  <use href="#s" transform="translate(296,93)" fill="#f5a623"/>
+  <text x="308" y="97" font-size="10" fill="#fff" font-family="sans-serif" font-weight="600">Reviews</text>
+
+  <!-- Divider -->
+  <line x1="292" y1="103" x2="376" y2="103" stroke="#333" stroke-width="1"/>
+
+  <!-- Rating line -->
+  <use href="#s" transform="translate(296,115)" fill="#f5a623"/>
+  <use href="#s" transform="translate(308,115)" fill="#f5a623"/>
+  <use href="#s" transform="translate(320,115)" fill="#f5a623"/>
+  <use href="#s" transform="translate(332,115)" fill="#f5a623"/>
+  <use href="#s" transform="translate(344,115)" fill="#f5a623"/>
+  <text x="357" y="119" font-size="9" fill="#9eceb8" font-family="sans-serif">124</text>
+</svg>

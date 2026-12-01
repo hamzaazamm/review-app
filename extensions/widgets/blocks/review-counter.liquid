@@ -1,0 +1,101 @@
+{% comment %}
+  All Reviews Counter Block
+  Handle: review-counter
+  Type: section block
+  Shows: Store-wide average rating, stars, and total review count
+{% endcomment %}
+
+{% assign widget_styles = shop.metafields['$app:spark-reviews']['widget_styles_review_counter'] %}
+{% assign widget_behavior = shop.metafields['$app:spark-reviews']['widget_behavior_review_counter'] %}
+
+{% assign widget_title = widget_behavior.value.widgetTitle | default: 'Loved by customers' %}
+{% assign counter_layout = widget_behavior.value.layout | default: 'compact' %}
+{% assign visibility_mode = widget_behavior.value.visibilityMode | default: 'always' %}
+{% assign count_format = widget_behavior.value.countFormat | default: 'based_on' %}
+{% assign empty_state_text = widget_behavior.value.emptyStateText | default: 'No reviews yet.' %}
+{% assign click_behavior = widget_behavior.value.clickBehavior | default: 'none' %}
+{% assign rating_font_size = widget_behavior.value.ratingFontSize | default: 28 %}
+{% assign summary_font_size = widget_behavior.value.summaryFontSize | default: 14 %}
+{% assign padding_vertical = widget_behavior.value.paddingVertical | default: 16 %}
+{% assign alignment = widget_behavior.value.alignment | default: 'center' %}
+{% assign font_family = widget_behavior.value.fontFamily | default: 'inherit' %}
+{% assign star_size = widget_behavior.value.starSize | default: 24 %}
+
+{% if widget_behavior.value.showWidgetTitle == false %}{% assign show_widget_title = false %}{% else %}{% assign show_widget_title = true %}{% endif %}
+{% if widget_behavior.value.showRatingNumber == false %}{% assign show_rating_number = false %}{% else %}{% assign show_rating_number = true %}{% endif %}
+{% if widget_behavior.value.showStars == false %}{% assign show_stars = false %}{% else %}{% assign show_stars = true %}{% endif %}
+{% if widget_behavior.value.showReviewCount == false %}{% assign show_review_count = false %}{% else %}{% assign show_review_count = true %}{% endif %}
+{% if widget_behavior.value.showCheckIcon == false %}{% assign show_check_icon = false %}{% else %}{% assign show_check_icon = true %}{% endif %}
+{% if widget_behavior.value.showSummaryText == false %}{% assign show_summary_text = false %}{% else %}{% assign show_summary_text = true %}{% endif %}
+
+{% assign star_color = widget_styles.value.starColor | default: '#f5a623' %}
+{% assign empty_star_color = widget_styles.value.emptyStarColor | default: '#d8dde3' %}
+{% assign text_color = widget_styles.value.textColor | default: '#1a1a1a' %}
+{% assign bg_color = widget_styles.value.bgColor | default: '#ffffff' %}
+{% assign border_color = widget_styles.value.borderColor | default: '#e1e3e5' %}
+{% assign border_radius = widget_styles.value.borderRadius | default: 8 %}
+
+{% if alignment == 'center' %}
+  {% assign justify = 'center' %}
+{% elsif alignment == 'right' %}
+  {% assign justify = 'flex-end' %}
+{% else %}
+  {% assign justify = 'flex-start' %}
+{% endif %}
+
+<div
+  class="ra-review-counter ra-review-counter--{{ counter_layout }}{% if click_behavior == 'scroll_to_reviews' %} ra-review-counter--clickable{% endif %}"
+  id="ra-review-counter-{{ block.id }}"
+  data-shop="{{ shop.permanent_domain }}"
+  data-block-id="{{ block.id }}"
+  data-layout="{{ counter_layout }}"
+  data-visibility-mode="{{ visibility_mode }}"
+  data-count-format="{{ count_format }}"
+  data-empty-state-text="{{ empty_state_text | escape }}"
+  data-click-behavior="{{ click_behavior }}"
+  data-show-widget-title="{{ show_widget_title }}"
+  data-show-rating-number="{{ show_rating_number }}"
+  data-show-stars="{{ show_stars }}"
+  data-show-review-count="{{ show_review_count }}"
+  data-show-summary-text="{{ show_summary_text }}"
+  data-show-check-icon="{{ show_check_icon }}"
+  data-star-color="{{ star_color | escape }}"
+  data-empty-star-color="{{ empty_star_color | escape }}"
+  style="--ra-font-family: {{ font_family }}; --ra-text-align: {{ alignment }}; --ra-justify: {{ justify }}; --ra-padding-vertical: {{ padding_vertical }}px; --ra-star-color: {{ star_color }}; --ra-empty-star-color: {{ empty_star_color }}; --ra-text-color: {{ text_color }}; --ra-bg-color: {{ bg_color }}; --ra-border-color: {{ border_color }}; --ra-border-radius: {{ border_radius }}px; --ra-rating-font-size: {{ rating_font_size }}px; --ra-summary-font-size: {{ summary_font_size }}px; --ra-star-size: {{ star_size }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="ra-loading" data-loading>
+    <span class="ra-spinner"></span>
+  </div>
+
+  <div class="ra-content" data-content hidden>
+    {% if show_widget_title %}
+      <div class="ra-title" data-title>{{ widget_title }}</div>
+    {% endif %}
+    <div class="ra-rating-row">
+      <span class="ra-check-icon" data-check-icon hidden>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="10" cy="10" r="10" fill="var(--ra-star-color)"/>
+          <path d="M5.5 10.5L8.5 13.5L14.5 7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="ra-average-rating" data-average-rating></span>
+      <div class="ra-stars" data-stars aria-label="Store average rating"></div>
+      <span class="ra-count" data-count></span>
+    </div>
+    <p class="ra-summary-text" data-summary></p>
+  </div>
+
+  <div class="ra-empty" data-empty hidden>{{ empty_state_text }}</div>
+  <div class="ra-error" data-error hidden>Could not load reviews.</div>
+</div>
+
+{% schema %}
+{
+  "name": "All Review Counter",
+  "target": "section",
+  "stylesheet": "review-counter.css",
+  "javascript": "review-counter.js",
+  "settings": []
+}
+{% endschema %}

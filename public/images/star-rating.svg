@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200">
+  <defs>
+    <path id="s" d="M0-12 3-4.1 11.4-3.7 4.8 1.6 7.1 9.7 0 5.1-7.1 9.7-4.8 1.6-11.4-3.7-3-4.1Z"/>
+  </defs>
+
+  <rect width="400" height="200" fill="#f6f6f7"/>
+
+  <!-- Center card -->
+  <rect x="60" y="18" width="280" height="164" rx="10" fill="#fff" stroke="#e1e3e5" stroke-width="1"/>
+
+  <!-- Big rating number -->
+  <text x="200" y="96" font-size="58" font-weight="700" fill="#202223" text-anchor="middle" font-family="-apple-system,sans-serif">4.8</text>
+
+  <!-- Stars row -->
+  <use href="#s" transform="translate(152,122)" fill="#f5a623"/>
+  <use href="#s" transform="translate(176,122)" fill="#f5a623"/>
+  <use href="#s" transform="translate(200,122)" fill="#f5a623"/>
+  <use href="#s" transform="translate(224,122)" fill="#f5a623"/>
+  <use href="#s" transform="translate(248,122)" fill="#f5a623"/>
+
+  <!-- Review count -->
+  <text x="200" y="157" font-size="12" fill="#8c9196" text-anchor="middle" font-family="sans-serif">Based on 124 reviews</text>
+</svg>

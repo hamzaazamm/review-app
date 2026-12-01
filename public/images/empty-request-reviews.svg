@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="250" viewBox="0 0 280 250" fill="none">
+
+  <!-- Background ellipse -->
+  <ellipse cx="140" cy="118" rx="120" ry="95" fill="#F5F3FF"/>
+
+  <!-- Envelope shadow -->
+  <rect x="52" y="78" width="180" height="122" rx="10" fill="#DDD6FE"/>
+
+  <!-- Envelope body -->
+  <rect x="48" y="74" width="180" height="122" rx="10" fill="white" stroke="#C4B5FD" stroke-width="1.5"/>
+
+  <!-- Envelope bottom crease lines -->
+  <line x1="48" y1="196" x2="108" y2="140" stroke="#DDD6FE" stroke-width="1.2"/>
+  <line x1="228" y1="196" x2="168" y2="140" stroke="#DDD6FE" stroke-width="1.2"/>
+
+  <!-- Envelope flap -->
+  <path d="M48 74 L138 138 L228 74 Z" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Star 1 filled purple, center (96,166) R=8 r=3.2 -->
+  <polygon points="96,158 97.88,163.35 103.51,163.64 99.11,167.09 100.64,172.52 96,169.8 91.36,172.52 92.89,167.09 88.49,163.64 94.12,163.35" fill="#7C3AED"/>
+  <!-- Star 2 filled purple, center (114,166) -->
+  <polygon points="114,158 115.88,163.35 121.51,163.64 117.11,167.09 118.64,172.52 114,169.8 109.36,172.52 110.89,167.09 106.49,163.64 112.12,163.35" fill="#7C3AED"/>
+  <!-- Star 3 filled purple, center (132,166) -->
+  <polygon points="132,158 133.88,163.35 139.51,163.64 135.11,167.09 136.64,172.52 132,169.8 127.36,172.52 128.89,167.09 124.49,163.64 130.12,163.35" fill="#7C3AED"/>
+  <!-- Star 4 muted, center (150,166) -->
+  <polygon points="150,158 151.88,163.35 157.51,163.64 153.11,167.09 154.64,172.52 150,169.8 145.36,172.52 146.89,167.09 142.49,163.64 148.12,163.35" fill="#C4B5FD"/>
+  <!-- Star 5 light outline, center (168,166) -->
+  <polygon points="168,158 169.88,163.35 175.51,163.64 171.11,167.09 172.64,172.52 168,169.8 163.36,172.52 164.89,167.09 160.49,163.64 166.12,163.35" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1"/>
+
+  <!-- Floating star top-left R=10 r=4, center (30,68) -->
+  <polygon points="30,58 32.35,64.76 39.51,64.91 33.80,69.24 35.88,76.09 30,72 24.12,76.09 26.20,69.24 20.49,64.91 27.65,64.76" fill="#7C3AED" opacity="0.22"/>
+
+  <!-- Floating star top-right R=13 r=5, center (252,56) -->
+  <polygon points="252,43 255.23,51.55 266.36,51.98 259.23,57.70 261.64,66.52 252,61.5 242.36,66.52 245.77,57.70 237.64,51.98 248.77,51.55" fill="#C4B5FD" opacity="0.32"/>
+
+  <!-- Floating star right-mid R=6 r=2.4, center (258,148) -->
+  <polygon points="258,142 259.41,146.08 263.71,146.24 260.43,148.83 261.53,152.98 258,150.8 254.47,152.98 255.57,148.83 252.29,146.24 256.59,146.08" fill="#7C3AED" opacity="0.28"/>
+
+  <!-- Floating star bottom-left R=5 r=2, center (28,178) -->
+  <polygon points="28,173 29.18,176.38 32.76,176.45 29.90,178.62 30.94,182.05 28,180 25.06,182.05 26.10,178.62 23.24,176.45 26.82,176.38" fill="#C4B5FD" opacity="0.45"/>
+
+</svg>

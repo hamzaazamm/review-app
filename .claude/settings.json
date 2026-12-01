@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(update-config)",
+      "Skill(update-config:*)",
+      "Bash(git commit -m ' *)",
+      "Bash(npx prisma *)",
+      "Bash(grep -rl \"^\\\\s*//\" app/ --include=\"*.js\" --include=\"*.jsx\" --include=\"*.ts\" --include=\"*.tsx\")",
+      "WebSearch",
+      "WebFetch(domain:judge.me)",
+      "WebFetch(domain:apps.shopify.com)",
+      "Bash(git add *)",
+      "PowerShell(\\(Get-Item \"C:\\\\Users\\\\HP\\\\Shopify\\\\shopify-apps\\\\review-app\\\\app\\\\components\\\\widget-editor\\\\settings\\\\write-a-review\\\\WriteAReview.jsx\"\\).Length)",
+      "PowerShell(\\(Get-Item \"C:\\\\Users\\\\HP\\\\Shopify\\\\shopify-apps\\\\review-app\\\\app\\\\components\\\\widget-editor\\\\settings\\\\all-reviews-counter\\\\AllReviewsCounter.jsx\"\\).Length)",
+      "mcp__filesystem__list_directory_with_sizes",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d.get\\('scripts',{}\\), indent=2\\)\\)\")",
+      "Bash(ls \"C:\\\\Users\\\\HP\\\\Shopify\\\\shopify-apps\\\\\" 2>/dev/null)",
+      "Read(//c/Users/HP/Shopify/shopify-apps\" 2>/dev/**)",
+      "Read(//c/Users/HP/Shopify/shopify-apps//**)",
+      "Read(//c/Users/HP/Shopify/shopify-apps/**)"
+    ]
+  },
+  "hooks": {}
+}

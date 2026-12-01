@@ -1,0 +1,85 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field {
+  border: 1px solid var(--p-color-border);
+  border-radius: var(--p-border-radius-200);
+  background: var(--p-color-bg-surface);
+  transition: border-color 0.1s;
+}
+
+.field:focus-within {
+  border-color: var(--p-color-border-focus);
+  outline: var(--p-border-width-025) solid var(--p-color-border-focus);
+  outline-offset: var(--p-space-025);
+}
+
+.toolbar {
+  display: flex;
+  gap: 2px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--p-color-border-subdued);
+  background: var(--p-color-bg-surface-secondary);
+  border-radius: var(--p-border-radius-200) var(--p-border-radius-200) 0 0;
+}
+
+.toolBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--p-border-radius-100);
+  background: transparent;
+  color: var(--p-color-text-secondary);
+  cursor: pointer;
+  padding: 0;
+}
+
+.toolBtn:hover {
+  background: var(--p-color-bg-surface-hover);
+  color: var(--p-color-text);
+}
+
+.active {
+  background: var(--p-color-bg-fill-selected);
+  color: var(--p-color-text-on-bg-fill);
+}
+
+.editor {
+  padding: 10px 12px;
+  min-height: 80px;
+  font-size: var(--p-font-size-325);
+  color: var(--p-color-text);
+  outline: none;
+}
+
+.editor :global(.tiptap) {
+  outline: none;
+  min-height: 60px;
+}
+
+.editor :global(.tiptap p) {
+  margin: 0 0 6px;
+}
+
+.editor :global(.tiptap p:last-child) {
+  margin-bottom: 0;
+}
+
+.editor :global(.tiptap a) {
+  color: var(--p-color-text-link);
+  text-decoration: underline;
+}
+
+.editor :global(.tiptap p.is-editor-empty:first-child::before) {
+  content: attr(data-placeholder);
+  color: var(--p-color-text-disabled);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}

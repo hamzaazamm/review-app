@@ -1,0 +1,59 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[javascript]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "eslint.format.enable": false,
+  "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact"],
+  "prisma.pinToPrisma6": true,
+  "cSpell.words": [
+    "aliexpress",
+    "apikey",
+    "cellspacing",
+    "codegen",
+    "cuid",
+    "customizer",
+    "Drillable",
+    "drilldown",
+    "endcomment",
+    "endfor",
+    "endschema",
+    "GIDS",
+    "hdrs",
+    "judgeme",
+    "Loox",
+    "Metafields",
+    "myshopify",
+    "notif",
+    "nowrap",
+    "onclick",
+    "onsubmit",
+    "pooler",
+    "resynced",
+    "Revalidator",
+    "rgba",
+    "Roboto",
+    "Segoe",
+    "sendgrid",
+    "skus",
+    "sparklines",
+    "STARTTLS",
+    "stylesheet",
+    "upserts",
+    "VITE",
+    "Yotpo"
+  ]
+}

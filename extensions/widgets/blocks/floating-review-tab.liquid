@@ -1,0 +1,160 @@
+{% comment %} App Embed Block — Review Floating Widget {% endcomment %}
+
+{% assign widget_behavior = shop.metafields['$app:spark-reviews']['widget_behavior_floating_review_tab'] %}
+{% assign widget_styles = shop.metafields['$app:spark-reviews']['widget_styles_floating_review_tab'] %}
+{% assign tab_bg_color = widget_styles.value.bgColor | default: '#ffffff' %}
+{% assign tab_star_color = widget_styles.value.starColor | default: '#f5a623' %}
+{% assign tab_text_color = widget_styles.value.textColor | default: '#111827' %}
+{% assign modal_bg_color = widget_styles.value.modalBgColor | default: '#ffffff' %}
+{% assign modal_accent_color = widget_styles.value.modalAccentColor | default: '#008060' %}
+{% assign modal_text_color = widget_styles.value.modalTextColor | default: '#111827' %}
+{% assign write_review_btn_bg = widget_styles.value.writeReviewBtnBgColor | default: '' %}
+{% assign write_review_btn_tc = widget_styles.value.writeReviewBtnTextColor | default: '#ffffff' %}
+{% assign show_on = widget_behavior.value.showOn | default: 'all' %}
+{% assign vertical_pos = widget_behavior.value.positionVertical | default: 'middle' %}
+{% assign modal_title = widget_behavior.value.widgetTitle | default: 'Customer Reviews' %}
+{% if widget_behavior.value.limitReviews == false %}
+  {% assign reviews_limit = 9999 %}
+{% else %}
+  {% assign reviews_limit = widget_behavior.value.reviewsPerPage | default: 20 %}
+{% endif %}
+{% if widget_behavior.value.showDates       == false %}{% assign show_dates        = false %}{% else %}{% assign show_dates        = true %}{% endif %}
+{% if widget_behavior.value.showName        == false %}{% assign show_name         = false %}{% else %}{% assign show_name         = true %}{% endif %}
+{% if widget_behavior.value.showDescription == false %}{% assign show_description  = false %}{% else %}{% assign show_description  = true %}{% endif %}
+{% if widget_behavior.value.showPublicReply == false %}{% assign show_public_reply = false %}{% else %}{% assign show_public_reply = true %}{% endif %}
+{% if widget_behavior.value.showImages      == false %}{% assign show_images       = false %}{% else %}{% assign show_images       = true %}{% endif %}
+{% if widget_behavior.value.showSearch      == false %}{% assign show_search       = false %}{% else %}{% assign show_search       = true %}{% endif %}
+{% if widget_behavior.value.showFilters     == false %}{% assign show_filters      = false %}{% else %}{% assign show_filters       = true %}{% endif %}
+{% if widget_behavior.value.showSort        == false %}{% assign show_sort         = false %}{% else %}{% assign show_sort          = true %}{% endif %}
+{% if widget_behavior.value.showPagination  == false %}{% assign show_pagination   = false %}{% else %}{% assign show_pagination   = true %}{% endif %}
+{% assign tab_style             = widget_behavior.value.tabStyle               | default: 'stars_rating' %}
+{% assign tab_text              = widget_behavior.value.tabText                | default: 'Reviews' %}
+{% assign tab_text_position     = widget_behavior.value.tabTextPosition        | default: 'bottom' %}
+{% assign popup_theme           = widget_behavior.value.popupTheme             | default: 'default' %}
+{% assign write_review_btn_text = widget_behavior.value.writeReviewButtonText  | default: 'Write a Store Review' %}
+{% if widget_behavior.value.hideOnMobile == true %}{% assign hide_on_mobile = true %}{% else %}{% assign hide_on_mobile = false %}{% endif %}
+{% assign tab_text_size       = widget_behavior.value.tabTextSize       | default: 10 %}
+{% assign name_font_size      = widget_behavior.value.nameFontSize      | default: 15 %}
+{% assign date_font_size      = widget_behavior.value.dateFontSize      | default: 12 %}
+{% assign title_font_size     = widget_behavior.value.titleFontSize     | default: 14 %}
+{% assign comment_font_size   = widget_behavior.value.commentFontSize   | default: 13 %}
+{% assign popup_star_size     = widget_behavior.value.popupStarSize     | default: 14 %}
+{% if widget_behavior.value.showWriteReviewButton == false %}{% assign show_write_btn = false %}{% else %}{% assign show_write_btn = true %}{% endif %}
+{% assign write_review_btn_size     = widget_behavior.value.writeReviewBtnSize     | default: 'medium' %}
+{% assign write_review_btn_position = widget_behavior.value.writeReviewBtnPosition | default: 'bottom' %}
+{% assign popup_width               = widget_behavior.value.popupWidth | default: 540 %}
+
+{% assign should_show = false %}
+{% if show_on == 'all' %}
+  {% assign should_show = true %}
+{% elsif show_on == 'product' and template.name == 'product' %}
+  {% assign should_show = true %}
+{% elsif show_on == 'homepage' and template.name == 'index' %}
+  {% assign should_show = true %}
+{% endif %}
+
+{% if should_show %}
+
+{% assign product_id = '' %}
+{% if template.name == 'product' %}
+  {% assign product_id = product.id | append: '' %}
+{% endif %}
+
+<div
+  id="jm-review-widget"
+  data-shop="{{ shop.permanent_domain }}"
+  data-product="{{ product_id }}"
+  data-limit="{{ reviews_limit }}"
+  data-show-dates="{{ show_dates }}"
+  data-show-name="{{ show_name }}"
+  data-show-description="{{ show_description }}"
+  data-show-public-reply="{{ show_public_reply }}"
+  data-show-images="{{ show_images }}"
+  data-show-search="{{ show_search }}"
+  data-show-filters="{{ show_filters }}"
+  data-show-sort="{{ show_sort }}"
+  data-show-pagination="{{ show_pagination }}"
+  data-popup-theme="{{ popup_theme }}"
+  data-write-btn-text="{{ write_review_btn_text | escape }}"
+  data-name-font-size="{{ name_font_size }}"
+  data-date-font-size="{{ date_font_size }}"
+  data-title-font-size="{{ title_font_size }}"
+  data-comment-font-size="{{ comment_font_size }}"
+  data-popup-star-size="{{ popup_star_size }}"
+  data-show-write-btn="{{ show_write_btn }}"
+  data-write-btn-size="{{ write_review_btn_size }}"
+  data-write-btn-position="{{ write_review_btn_position }}"
+  data-write-btn-bg="{{ write_review_btn_bg | escape }}"
+  data-write-btn-tc="{{ write_review_btn_tc | escape }}"
+  data-popup-width="{{ popup_width }}"
+  data-template-name="{{ template.name }}"
+  data-shop-name="{{ shop.name | escape }}"
+  data-product-title="{{ product.title | escape }}"
+  data-modal-title="{{ modal_title | escape }}"
+  class="jm-position-{{ vertical_pos }} jm-write-btn-size-{{ write_review_btn_size }}{% if hide_on_mobile %} jm-hide-mobile{% endif %}"
+  style="--spark-tab-bg: {{ tab_bg_color }}; --spark-tab-star: {{ tab_star_color }}; --spark-tab-text: {{ tab_text_color }}; --spark-modal-bg: {{ modal_bg_color }}; --spark-modal-accent: {{ modal_accent_color }}; --spark-modal-text: {{ modal_text_color }}; --spark-write-btn-text: {{ write_review_btn_tc }}; --spark-popup-width: {{ popup_width }}px; --spark-tab-text-size: {{ tab_text_size }}px; --spark-name-font-size: {{ name_font_size }}px; --spark-date-font-size: {{ date_font_size }}px; --spark-title-font-size: {{ title_font_size }}px; --spark-comment-font-size: {{ comment_font_size }}px;{% if write_review_btn_bg != '' %} --spark-write-btn-bg: {{ write_review_btn_bg }};{% endif %}"
+  {{ block.shopify_attributes }}
+>
+
+<button id="jm-floating-btn" aria-label="View customer reviews">
+  {% if tab_style == 'text_only' %}
+    <span class="jm-tab-text">{{ tab_text }}</span>
+  {% elsif tab_style == 'text_with_count' %}
+    <span class="jm-tab-text">{{ tab_text }}</span>
+    <span id="jm-count-label" class="jm-tab-count">(0)</span>
+  {% elsif tab_style == 'text_with_stars' %}
+    {% if tab_text_position == 'top' %}
+      <span class="jm-tab-text">{{ tab_text }}</span>
+      <div id="jm-btn-stars" style="display:flex;flex-direction:column;align-items:center;gap:2px;">
+        <span class="jm-star-icon filled">★</span><span class="jm-star-icon filled">★</span>
+        <span class="jm-star-icon filled">★</span><span class="jm-star-icon filled">★</span>
+        <span class="jm-star-icon empty">★</span>
+      </div>
+    {% else %}
+      <div id="jm-btn-stars" style="display:flex;flex-direction:column;align-items:center;gap:2px;">
+        <span class="jm-star-icon filled">★</span><span class="jm-star-icon filled">★</span>
+        <span class="jm-star-icon filled">★</span><span class="jm-star-icon filled">★</span>
+        <span class="jm-star-icon empty">★</span>
+      </div>
+      <span class="jm-tab-text">{{ tab_text }}</span>
+    {% endif %}
+  {% elsif tab_style == 'stars_with_count' %}
+    <div id="jm-btn-stars" style="display:flex;flex-direction:column;align-items:center;gap:2px;">
+      <span class="jm-star-icon filled">★</span><span class="jm-star-icon filled">★</span>
+      <span class="jm-star-icon filled">★</span><span class="jm-star-icon filled">★</span>
+      <span class="jm-star-icon empty">★</span>
+    </div>
+    <span id="jm-count-label" class="jm-tab-count">(0)</span>
+  {% else %}
+    <div id="jm-btn-stars" style="display:flex;flex-direction:column;align-items:center;gap:2px;">
+      <span class="jm-star-icon filled">★</span><span class="jm-star-icon filled">★</span>
+      <span class="jm-star-icon filled">★</span><span class="jm-star-icon filled">★</span>
+      <span class="jm-star-icon empty">★</span>
+    </div>
+    <span id="jm-avg-label">0.0</span>
+  {% endif %}
+</button>
+
+<div id="jm-modal-overlay" role="dialog" aria-modal="true" aria-label="{{ modal_title }}">
+  <div id="jm-modal-box">
+    <button id="jm-close-btn" aria-label="Close reviews">✕</button>
+    <div class="jm-modal-title">{{ modal_title }}</div>
+    <div id="jm-modal-content">
+      <div class="jm-loading">Loading reviews...</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+{% endif %}
+
+{% schema %}
+{
+  "name": "Review Floating Widget",
+  "target": "body",
+  "stylesheet": "floating-review-tab.css",
+  "javascript": "floating-review-tab.js",
+  "settings": []
+}
+{% endschema %}

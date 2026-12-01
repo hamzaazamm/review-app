@@ -1,0 +1,9 @@
+ALTER TABLE "WidgetSettings" ADD COLUMN IF NOT EXISTS "visibilityMode" TEXT;
+ALTER TABLE "WidgetSettings" ADD COLUMN IF NOT EXISTS "starCount" INTEGER;
+ALTER TABLE "WidgetSettings" ADD COLUMN IF NOT EXISTS "showRatingValue" BOOLEAN;
+ALTER TABLE "WidgetSettings" ADD COLUMN IF NOT EXISTS "countFormat" TEXT;
+ALTER TABLE "WidgetSettings" ADD COLUMN IF NOT EXISTS "gap" INTEGER;
+ALTER TABLE "WidgetSettings" ADD COLUMN IF NOT EXISTS "emptyStateText" TEXT;
+ALTER TABLE "WidgetSettings" ADD COLUMN IF NOT EXISTS "emptyStarColor" TEXT;
+ALTER TABLE "WidgetSettings" ADD COLUMN IF NOT EXISTS "ratingTextColor" TEXT;
+ALTER TABLE "WidgetSettings" ADD COLUMN IF NOT EXISTS "countTextColor" TEXT;

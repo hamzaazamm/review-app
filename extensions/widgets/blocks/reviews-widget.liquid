@@ -1,0 +1,147 @@
+{% comment %}
+  Spark Reviews - Reviews Widget Block
+  Configuration comes from app metafields. Live review data comes from the app proxy.
+{% endcomment %}
+
+{% assign widget_styles = shop.metafields['$app:spark-reviews']['widget_styles_reviews_widget'] %}
+{% assign widget_behavior = shop.metafields['$app:spark-reviews']['widget_behavior_reviews_widget'] %}
+
+{% assign spark_star_color = widget_styles.value.starColor | default: '#f5a623' %}
+{% assign spark_primary_color = widget_styles.value.primaryColor | default: '#008060' %}
+{% assign spark_text_color = widget_styles.value.textColor | default: '#1a1a1a' %}
+{% assign spark_bg_color = widget_styles.value.bgColor | default: '#ffffff' %}
+{% assign spark_border_color = widget_styles.value.borderColor | default: '#e1e3e5' %}
+{% assign spark_border_radius = widget_styles.value.borderRadius | default: 8 %}
+
+{% assign widget_title = widget_behavior.value.widgetTitle | default: 'Customer Reviews' %}
+{% assign widget_layout = widget_behavior.value.layout | default: 'carousel' %}
+{% assign reviews_per_page = widget_behavior.value.reviewsPerPage | default: 10 %}
+{% assign font_family = widget_behavior.value.fontFamily | default: 'inherit' %}
+{% assign empty_state_message = widget_behavior.value.emptyStateMessage | default: 'No reviews yet.' %}
+{% assign card_style = widget_behavior.value.cardStyle | default: 'cards' %}
+{% assign cards_per_row = widget_behavior.value.cardsPerRow | default: 3 %}
+{% assign card_spacing = widget_behavior.value.cardSpacing | default: 20 %}
+{% assign default_sort = widget_behavior.value.defaultSort | default: 'newest' %}
+{% assign default_rating_filter = widget_behavior.value.defaultRatingFilter | default: '' %}
+
+{% if widget_behavior.value.showRatingSummary == false %}{% assign show_rating_summary = false %}{% else %}{% assign show_rating_summary = true %}{% endif %}
+{% if widget_behavior.value.showRatingBreakdown == false %}{% assign show_rating_breakdown = false %}{% else %}{% assign show_rating_breakdown = true %}{% endif %}
+{% if widget_behavior.value.showSearch == false %}{% assign show_search = false %}{% else %}{% assign show_search = true %}{% endif %}
+{% if widget_behavior.value.showFilters == false %}{% assign show_filters = false %}{% else %}{% assign show_filters = true %}{% endif %}
+{% if widget_behavior.value.showSort == false %}{% assign show_sort = false %}{% else %}{% assign show_sort = true %}{% endif %}
+{% if widget_behavior.value.showPagination == false %}{% assign show_pagination = false %}{% else %}{% assign show_pagination = true %}{% endif %}
+{% if widget_behavior.value.showCarouselArrows == false %}{% assign show_carousel_arrows = false %}{% else %}{% assign show_carousel_arrows = true %}{% endif %}
+{% if widget_behavior.value.showReviewerName == false %}{% assign show_reviewer_name = false %}{% else %}{% assign show_reviewer_name = true %}{% endif %}
+{% if widget_behavior.value.showReviewTitle == false %}{% assign show_review_title = false %}{% else %}{% assign show_review_title = true %}{% endif %}
+{% if widget_behavior.value.showReviewBody == false %}{% assign show_review_body = false %}{% else %}{% assign show_review_body = true %}{% endif %}
+{% if widget_behavior.value.showDates == false %}{% assign show_dates = false %}{% else %}{% assign show_dates = true %}{% endif %}
+{% if widget_behavior.value.showVerified == false %}{% assign show_verified = false %}{% else %}{% assign show_verified = true %}{% endif %}
+{% if widget_behavior.value.showImages == false %}{% assign show_images = false %}{% else %}{% assign show_images = true %}{% endif %}
+{% if widget_behavior.value.showPublicReply == false %}{% assign show_public_reply = false %}{% else %}{% assign show_public_reply = true %}{% endif %}
+{% if widget_behavior.value.showProductBadge == false %}{% assign show_product_badge = false %}{% else %}{% assign show_product_badge = true %}{% endif %}
+
+{% assign product_id = '' %}
+{% if product %}
+  {% assign product_id = product.id | append: '' %}
+{% endif %}
+
+<div
+  id="spark-reviews-widget-{{ block.id }}"
+  class="spark-rw"
+  data-shop="{{ shop.permanent_domain }}"
+  data-product-id="{{ product_id }}"
+  data-limit="{{ reviews_per_page }}"
+  data-layout="{{ widget_layout }}"
+  data-card-style="{{ card_style }}"
+  data-default-sort="{{ default_sort }}"
+  data-default-rating-filter="{{ default_rating_filter }}"
+  data-empty-message="{{ empty_state_message | escape }}"
+  data-show-rating-summary="{{ show_rating_summary }}"
+  data-show-rating-breakdown="{{ show_rating_breakdown }}"
+  data-show-search="{{ show_search }}"
+  data-show-filters="{{ show_filters }}"
+  data-show-sort="{{ show_sort }}"
+  data-show-pagination="{{ show_pagination }}"
+  data-show-carousel-arrows="{{ show_carousel_arrows }}"
+  data-show-reviewer-name="{{ show_reviewer_name }}"
+  data-show-review-title="{{ show_review_title }}"
+  data-show-review-body="{{ show_review_body }}"
+  data-show-dates="{{ show_dates }}"
+  data-show-verified="{{ show_verified }}"
+  data-show-images="{{ show_images }}"
+  data-show-public-reply="{{ show_public_reply }}"
+  data-show-product-badge="{{ show_product_badge }}"
+  style="--spark-rw-star: {{ spark_star_color }}; --spark-rw-primary: {{ spark_primary_color }}; --spark-rw-text: {{ spark_text_color }}; --spark-rw-bg: {{ spark_bg_color }}; --spark-rw-border: {{ spark_border_color }}; --spark-rw-radius: {{ spark_border_radius }}px; --spark-rw-gap: {{ card_spacing }}px; --spark-rw-columns: {{ cards_per_row }}; --spark-rw-font: {{ font_family }};"
+  {{ block.shopify_attributes }}
+>
+  <div class="spark-rw__header">
+    <div>
+      <h2 class="spark-rw__title">{{ widget_title }}</h2>
+      {% if show_rating_summary %}<div class="spark-rw__stars" data-summary-stars></div>{% endif %}
+    </div>
+    {% if show_rating_summary %}
+      <div class="spark-rw__summary">
+        <span class="spark-rw__score" data-average-rating>0.0</span>
+        <div>
+          <div class="spark-rw__stars" data-summary-stars-box></div>
+          <div class="spark-rw__total" data-total-reviews>Based on 0 reviews</div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  {% if show_rating_breakdown %}
+    <div class="spark-rw__breakdown" data-breakdown></div>
+  {% endif %}
+
+  {% if show_search or show_filters or show_sort %}
+    <div class="spark-rw__controls">
+      {% if show_search %}<input class="spark-rw__search" data-search type="search" placeholder="Search reviews" />{% endif %}
+      {% if show_filters %}
+        <select class="spark-rw__select" data-rating-filter>
+          <option value="" {% if default_rating_filter == blank %}selected{% endif %}>All ratings</option>
+          <option value="5" {% if default_rating_filter == '5' %}selected{% endif %}>5 stars</option>
+          <option value="4" {% if default_rating_filter == '4' %}selected{% endif %}>4 stars</option>
+          <option value="3" {% if default_rating_filter == '3' %}selected{% endif %}>3 stars</option>
+          <option value="2" {% if default_rating_filter == '2' %}selected{% endif %}>2 stars</option>
+          <option value="1" {% if default_rating_filter == '1' %}selected{% endif %}>1 star</option>
+        </select>
+      {% endif %}
+      {% if show_sort %}
+        <select class="spark-rw__select" data-sort>
+          <option value="newest" {% if default_sort == 'newest' %}selected{% endif %}>Newest</option>
+          <option value="oldest" {% if default_sort == 'oldest' %}selected{% endif %}>Oldest</option>
+          <option value="highest" {% if default_sort == 'highest' %}selected{% endif %}>Highest rated</option>
+          <option value="lowest" {% if default_sort == 'lowest' %}selected{% endif %}>Lowest rated</option>
+        </select>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <div class="spark-rw__loading" data-loading>Loading reviews...</div>
+  <div class="spark-rw__error" data-error hidden>Could not load reviews. Please refresh the page.</div>
+  <div class="spark-rw__empty" data-empty hidden>{{ empty_state_message }}</div>
+  <div class="spark-rw__reviews-wrap spark-rw__reviews-wrap--{{ widget_layout }}{% if widget_layout == 'carousel' and show_carousel_arrows %} spark-rw__reviews-wrap--has-arrows{% endif %}">
+    {% if widget_layout == 'carousel' and show_carousel_arrows %}
+      <button class="spark-rw__arrow spark-rw__arrow--prev" data-carousel-prev aria-label="Previous reviews">&lsaquo;</button>
+    {% endif %}
+    <div class="spark-rw__reviews spark-rw__reviews--{{ widget_layout }}" data-reviews></div>
+    {% if widget_layout == 'carousel' and show_carousel_arrows %}
+      <button class="spark-rw__arrow spark-rw__arrow--next" data-carousel-next aria-label="Next reviews">&rsaquo;</button>
+    {% endif %}
+  </div>
+  {% if show_pagination %}<div class="spark-rw__pagination" data-pagination></div>{% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Reviews Widget",
+  "target": "section",
+  "stylesheet": "reviews-widget.css",
+  "javascript": "reviews-widget.js",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": []
+}
+{% endschema %}

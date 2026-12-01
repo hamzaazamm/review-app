@@ -1,0 +1,112 @@
+@import "../../styles/public-theme.css";
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 56px 0;
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.contactCard,
+.infoCard,
+.selfHelpCard {
+  border: 1px solid var(--public-border);
+  border-radius: 22px;
+  padding: 28px;
+  background: var(--public-surface-subtle);
+}
+
+.contactCard {
+  text-align: center;
+}
+
+.contactIcon {
+  margin-bottom: 16px;
+  color: var(--public-primary);
+  font-size: 34px;
+}
+
+.contactCard h2,
+.infoCard h2,
+.sectionTitle {
+  margin-bottom: 10px;
+  color: var(--public-text);
+  font-size: 24px;
+  font-weight: 950;
+}
+
+.contactCard p,
+.infoCard li,
+.selfHelpCard span {
+  color: var(--public-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.emailBtn {
+  display: inline-flex;
+  margin: 18px 0 10px;
+  border-radius: 999px;
+  padding: 12px 22px;
+  background: var(--public-primary);
+  color: #fff;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.emailBtn:hover {
+  background: var(--public-primary-hover);
+}
+
+.contactCard small {
+  display: block;
+  color: var(--public-muted);
+}
+
+.infoCard ul {
+  display: grid;
+  gap: 10px;
+  padding-left: 18px;
+}
+
+.selfHelpGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.selfHelpCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--public-text);
+  text-decoration: none;
+}
+
+.selfHelpCard:hover {
+  border-color: var(--public-primary);
+}
+
+.selfHelpCard strong {
+  font-size: 16px;
+}
+
+@media (max-width: 760px) {
+  .main {
+    padding: 40px 0;
+  }
+
+  .contactGrid,
+  .selfHelpGrid {
+    grid-template-columns: 1fr;
+  }
+}
+

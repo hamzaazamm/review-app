@@ -1,0 +1,243 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: grid;
+    grid-template-rows: 52px minmax(0, 1fr);
+    background: #f4f5f7;
+    color: #202223;
+}
+
+.header {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) auto minmax(260px, 1fr);
+    align-items: center;
+    gap: 10px;
+    padding: 0 8px;
+    border-bottom: 1px solid #dfe3e8;
+    background: #fff;
+}
+
+.tabs {
+    display: flex;
+    align-self: stretch;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.modeSelect {
+    height: 30px;
+    padding: 0 24px 0 10px;
+    border: 1px solid #dfe3e8;
+    border-radius: 6px;
+    background: #f4f5f7;
+    font-size: 13px;
+    font-weight: 600;
+    color: #202223;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+    appearance: auto;
+}
+
+.modeSelect:focus {
+    outline: 2px solid var(--p-color-border-focus, #005bd3);
+    outline-offset: 2px;
+}
+
+.modeDivider {
+    display: block;
+    width: 1px;
+    height: 20px;
+    background: #dfe3e8;
+    flex-shrink: 0;
+}
+
+.tab {
+    position: relative;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 90px;
+    border: 0;
+    background: transparent;
+    color: #4a4f55;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 0 12px;
+    white-space: nowrap;
+}
+
+.defaultTabLabel {
+    display: inline-block;
+    border-radius: 999px;
+    background: #e3f1df;
+    color: #205c25;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 3px 6px;
+}
+
+.tabActive {
+    color: #202223;
+}
+
+.tabActive::after {
+    position: absolute;
+    right: 8px;
+    bottom: 0;
+    left: 8px;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: #303030;
+    content: "";
+}
+
+.headerActions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.body {
+    display: grid;
+    min-height: 0;
+    grid-template-columns: 400px minmax(0, 1fr);
+}
+
+.settings {
+    min-height: 0;
+    overflow: auto;
+    border-right: 1px solid #dfe3e8;
+    background: #fff;
+    padding: 16px;
+}
+
+.preview {
+    position: relative;
+    min-height: 0;
+    overflow: auto;
+    padding: 32px;
+}
+
+.emailClient {
+    width: min(100%, 600px);
+    margin: 0 auto;
+    border: 1px solid #dfe3e8;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 12px 44px rgba(26, 28, 30, 0.08);
+    overflow: hidden;
+    transition: width 180ms ease;
+}
+
+.emailClientMobile {
+    width: min(100%, 375px);
+}
+
+.emailChrome {
+    padding: 16px 20px;
+    border-bottom: 1px solid #ebedf0;
+    background: #fafbfb;
+}
+
+.emailHtml {
+    background: #fff;
+}
+
+.disabledOverlay {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(244, 245, 247, 0.68);
+    backdrop-filter: blur(2px);
+}
+
+.disabledLabel {
+    border: 1px solid #dfe3e8;
+    border-radius: 999px;
+    padding: 10px 16px;
+    background: #fff;
+    box-shadow: 0 6px 24px rgba(26, 28, 30, 0.12);
+    font-weight: 650;
+}
+
+.saveBar {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    margin: 0 -16px -16px;
+    padding: 10px 16px;
+    background: #fff;
+    border-top: 1px solid #dfe3e8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.callout {
+    border: 1px solid #b4d5ff;
+    border-radius: 8px;
+    background: #edf5ff;
+    padding: 14px;
+}
+
+.confirmBackdrop {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(32, 34, 35, 0.38);
+}
+
+.confirm {
+    width: min(100%, 420px);
+    border: 1px solid #dfe3e8;
+    border-radius: 12px;
+    background: #fff;
+    padding: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+@media (max-width: 860px) {
+    .overlay {
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .header {
+        grid-template-columns: 1fr;
+        padding: 14px 16px;
+    }
+
+    .tabs {
+        justify-content: flex-start;
+        overflow-x: auto;
+        min-height: 44px;
+    }
+
+    .body {
+        grid-template-columns: 1fr;
+    }
+
+    .settings {
+        max-height: 46vh;
+        border-right: 0;
+        border-bottom: 1px solid #dfe3e8;
+    }
+
+    .preview {
+        padding: 20px 14px;
+    }
+}

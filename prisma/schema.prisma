@@ -1,0 +1,295 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+model Shop {
+  id            String    @id @default(cuid())
+  shopDomain    String    @unique
+  accessToken   String
+  installedAt   DateTime  @default(now())
+  uninstalledAt DateTime?
+  timezone      String    @default("UTC")
+  currency      String    @default("USD")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  shopName               String?
+
+  planName               String?
+  billingId              String?
+  trialEndsAt            DateTime?
+
+  smtpHost               String?
+  smtpPort               Int?
+  smtpUser               String?
+  smtpPass               String?
+  smtpFromEmail          String?
+  smtpFromName           String?
+
+  moderationMode         String   @default("auto_publish")
+  minRatingToPublish     Int      @default(1)
+  reviewsEnabled         Boolean  @default(true)
+  blockedKeywords        String   @default("")
+  verifiedBuyersOnly     Boolean  @default(false)
+  allowDuplicateReviews  Boolean  @default(true)
+  minReviewLength        Int      @default(0)
+
+  couponEnabled          Boolean  @default(false)
+  couponTiming           String   @default("on_approve")
+  couponPrefix           String?
+  couponDiscount         Int      @default(10)
+  couponMinOrder         Int      @default(0)
+
+  emailDelayDays         Int      @default(1)
+  emailDelayUnit         String   @default("days")
+  emailReminderEnabled   Boolean  @default(true)
+  emailReminderDays      Int      @default(7)
+  emailReminderUnit      String   @default("days")
+  emailReminder2Enabled  Boolean  @default(false)
+  emailReminder2Days     Int      @default(14)
+  emailReminder2Unit     String   @default("days")
+  emailReminder3Enabled  Boolean  @default(false)
+  emailReminder3Days     Int      @default(21)
+  emailReminder3Unit     String   @default("days")
+
+  smtpEncryption             String   @default("STARTTLS")
+  smtpVerifiedAt             DateTime?
+  smtpLastError              String?
+  emailSchedulingEnabled     Boolean  @default(true)
+  emailTrigger               String   @default("fulfilled")
+  emailRequestScope          String   @default("order")
+  emailMaxProductsPerOrder   Int      @default(5)
+  emailSkipReviewedProducts  Boolean  @default(true)
+  emailLogoUrl               String?
+  emailPrimaryColor          String   @default("#000000")
+  emailCtaText               String   @default("Write a Review")
+
+  reviews          Review[]
+  productSettings  ProductSettings[]
+  emailQueues      EmailQueue[]
+  emailTemplates   EmailTemplate[]
+  reviewRequests   ReviewRequest[]
+  coupons          Coupon[]
+  brandingSettings      BrandingSettings?
+  notificationSettings  ShopNotificationSettings?
+  widgetSettings        WidgetSettings[]
+}
+
+model Review {
+  id           String   @id @default(cuid())
+  shopDomain   String
+  productId    String
+  productTitle String?
+  name         String?
+  email        String?
+  rating       Int?
+  title        String?
+  comment      String?
+  url          String?
+  reason       String?
+  status       String   @default("pending")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  isVerifiedBuyer Boolean  @default(false)
+  isAuthenticated Boolean  @default(false)
+  reviewRequestId String?   @unique
+  orderId         String?
+  mediaUrls       String[] @default([])
+  publicReply     String?
+  privateNote     String?
+  source          String   @default("organic")
+  importedFrom    String?
+  helpfulCount    Int      @default(0)
+
+  shop   Shop   @relation(fields: [shopDomain], references: [shopDomain])
+  coupon Coupon?
+
+  @@index([shopDomain])
+  @@index([productId])
+  @@index([status])
+}
+
+model ProductSettings {
+  id               String   @id @default(cuid())
+  shopDomain       String
+  productId        String
+  status           String   @default("active")
+  requestsEnabled  Boolean  @default(true)
+  couponsEnabled   Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  shop   Shop   @relation(fields: [shopDomain], references: [shopDomain])
+
+  @@unique([shopDomain, productId])
+  @@index([shopDomain])
+}
+
+model EmailQueue {
+  id           String    @id @default(cuid())
+  shopDomain   String
+  type         String
+  toEmail      String
+  toName       String?
+  orderId      String?
+  orderName    String?
+  trigger      String?
+  reviewId     String?
+  productIds   String[]
+  productsJson String?
+  requestIds   String[]  @default([])
+  scheduledAt  DateTime
+  sentAt       DateTime?
+  nextRetryAt  DateTime?
+  status       String    @default("pending")
+  attempts     Int       @default(0)
+  maxAttempts  Int       @default(3)
+  error        String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  shop Shop @relation(fields: [shopDomain], references: [shopDomain])
+
+  @@index([shopDomain])
+  @@index([scheduledAt, status])
+  @@index([shopDomain, orderId])
+}
+
+model ReviewRequest {
+  id            String    @id @default(cuid())
+  shopDomain    String
+  emailQueueId  String?
+  orderId       String
+  orderName     String?
+  trigger       String?
+  customerEmail String
+  customerName  String?
+  productId     String
+  productTitle  String?
+  productHandle String?
+  tokenHash     String    @unique
+  status        String    @default("pending")
+  viewedAt      DateTime?
+  clickedAt     DateTime?
+  reviewedAt    DateTime?
+  expiresAt     DateTime
+  failureReason String?
+  resendCount   Int       @default(0)
+  reviewId      String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  shop Shop @relation(fields: [shopDomain], references: [shopDomain])
+
+  @@index([shopDomain])
+  @@index([tokenHash])
+  @@index([shopDomain, orderId])
+  @@index([shopDomain, status])
+  @@index([shopDomain, customerEmail])
+}
+
+model EmailTemplate {
+  id         String   @id @default(cuid())
+  shopDomain String
+  type       String
+  subject    String
+  bodyHtml   String
+  isActive   Boolean  @default(true)
+  settings   Json     @default("{}")
+  delayDays  Int      @default(7)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  shop Shop @relation(fields: [shopDomain], references: [shopDomain])
+
+  @@unique([shopDomain, type])
+  @@index([shopDomain])
+}
+
+model Coupon {
+  id          String    @id @default(cuid())
+  shopDomain  String
+  reviewId    String?   @unique
+  code        String
+  discountGid String?
+  usedAt      DateTime?
+  expiresAt   DateTime?
+  createdAt   DateTime  @default(now())
+
+  shop   Shop   @relation(fields: [shopDomain], references: [shopDomain])
+  review Review? @relation(fields: [reviewId], references: [id])
+
+  @@index([shopDomain])
+}
+
+model BrandingSettings {
+  id           String   @id @default(cuid())
+  shopDomain   String   @unique
+  starColor    String   @default("#f5a623")
+  primaryColor String   @default("#008060")
+  textColor    String   @default("#1a1a1a")
+  bgColor      String   @default("#ffffff")
+  borderColor  String   @default("#e1e3e5")
+  borderRadius Int      @default(8)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  shop Shop @relation(fields: [shopDomain], references: [shopDomain], onDelete: Cascade)
+}
+
+model ShopNotificationSettings {
+  shopDomain               String   @id
+  shop                     Shop     @relation(fields: [shopDomain], references: [shopDomain], onDelete: Cascade)
+  notifEmail1              String?
+  notifEmail2              String?
+  notifEmail3              String?
+  notifNewReview           Boolean  @default(true)
+  notifCopyToCustomerEmail Boolean  @default(false)
+  notifNegativeThreshold   String   @default("none")
+  notifNegativeAltEnabled  Boolean  @default(false)
+  notifNegativeEmail1      String?
+  notifNegativeEmail2      String?
+  notifNegativeEmail3      String?
+}
+
+model WidgetSettings {
+  id         String   @id @default(cuid())
+  shopDomain String
+  handle     String
+  styles     Json?
+  behavior   Json?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  shop Shop @relation(fields: [shopDomain], references: [shopDomain], onDelete: Cascade)
+
+  @@unique([shopDomain, handle])
+  @@index([shopDomain])
+}

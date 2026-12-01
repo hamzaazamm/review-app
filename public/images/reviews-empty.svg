@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="250" viewBox="0 0 300 250" fill="none">
+
+  <!-- Background oval -->
+  <ellipse cx="150" cy="118" rx="132" ry="102" fill="#F6F0FD"/>
+
+  <!-- Card shadow -->
+  <rect x="78" y="40" width="148" height="152" rx="12" fill="#E0C8F8"/>
+
+  <!-- Card body -->
+  <rect x="74" y="36" width="148" height="152" rx="12" fill="white" stroke="#EDE0FA" stroke-width="1.5"/>
+
+  <!-- Card header strip -->
+  <rect x="74" y="36" width="148" height="26" rx="12" fill="#EDE0FA"/>
+  <rect x="74" y="50" width="148" height="12" fill="#EDE0FA"/>
+
+  <!-- Avatar circle -->
+  <circle cx="100" cy="82" r="13" fill="#F1F2F3"/>
+  <circle cx="100" cy="76" r="5" fill="#C9CCCF"/>
+  <ellipse cx="100" cy="89" rx="7.5" ry="4" fill="#C9CCCF"/>
+
+  <!-- Reviewer name + date -->
+  <rect x="121" y="75" width="66" height="6" rx="3" fill="#C9CCCF"/>
+  <rect x="121" y="87" width="42" height="5" rx="2.5" fill="#E4E5E7"/>
+
+  <!-- Divider -->
+  <line x1="88" y1="104" x2="212" y2="104" stroke="#F0ECF8" stroke-width="1.5"/>
+
+  <!-- 5 gold stars — R=7.5 outer, r=3.2 inner, centers at 107 125 143 161 179, y=123 -->
+  <polygon points="107,115.5 108.88,120.35 114.14,120.64 110.11,123.89 111.44,129.04 107,126.6 102.56,129.04 103.89,123.89 99.86,120.64 105.12,120.35" fill="#FFC453"/>
+  <polygon points="125,115.5 126.88,120.35 132.14,120.64 128.11,123.89 129.44,129.04 125,126.6 120.56,129.04 121.89,123.89 117.86,120.64 123.12,120.35" fill="#FFC453"/>
+  <polygon points="143,115.5 144.88,120.35 150.14,120.64 146.11,123.89 147.44,129.04 143,126.6 138.56,129.04 139.89,123.89 135.86,120.64 141.12,120.35" fill="#FFC453"/>
+  <polygon points="161,115.5 162.88,120.35 168.14,120.64 164.11,123.89 165.44,129.04 161,126.6 156.56,129.04 157.89,123.89 153.86,120.64 159.12,120.35" fill="#FFC453"/>
+  <polygon points="179,115.5 180.88,120.35 186.14,120.64 182.11,123.89 183.44,129.04 179,126.6 174.56,129.04 175.89,123.89 171.86,120.64 177.12,120.35" fill="#FFC453"/>
+
+  <!-- Review text placeholder lines -->
+  <rect x="88" y="138" width="120" height="5" rx="2.5" fill="#E4E5E7"/>
+  <rect x="88" y="152" width="95" height="5" rx="2.5" fill="#E4E5E7"/>
+  <rect x="88" y="166" width="108" height="5" rx="2.5" fill="#E4E5E7"/>
+
+  <!-- Floating star — large left (R=13, r=5.5, center 26 100) -->
+  <polygon points="26,87 29.23,95.55 40.36,95.98 33.23,101.70 35.64,110.52 26,105.5 16.36,110.52 19.77,101.70 11.64,95.98 22.77,95.55" fill="#FFC453" opacity="0.25"/>
+
+  <!-- Floating star — medium top-right (R=10, r=4, center 258 65) -->
+  <polygon points="258,55 260.35,61.76 267.51,61.91 261.80,66.24 263.88,73.09 258,69 252.12,73.09 254.20,66.24 248.49,61.91 255.65,61.76" fill="#FFC453" opacity="0.30"/>
+
+  <!-- Floating star — small bottom-right (R=6, r=2.5, center 262 170) -->
+  <polygon points="262,164 263.47,167.98 267.71,168.15 264.38,170.77 265.53,174.85 262,172.5 258.47,174.85 259.62,170.77 256.29,168.15 260.53,167.98" fill="#FFC453" opacity="0.35"/>
+
+  <!-- Floating star — tiny bottom-left (R=5, r=2, center 38 185) -->
+  <polygon points="38,180 39.18,183.38 42.76,183.45 39.90,185.62 40.94,189.05 38,187 35.06,189.05 36.10,185.62 33.24,183.45 36.82,183.38" fill="#FFC453" opacity="0.28"/>
+
+</svg>

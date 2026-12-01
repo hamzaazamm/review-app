@@ -1,0 +1,471 @@
+﻿#jm-review-widget {
+  --spark-tab-bg: #ffffff;
+  --spark-tab-star: #f5a623;
+  --spark-tab-text: #111827;
+  --spark-modal-bg: #ffffff;
+  --spark-modal-accent: #008060;
+  --spark-modal-text: #111827;
+  --spark-write-btn-text: #ffffff;
+  --spark-popup-width: 540px;
+  --spark-tab-text-size: 10px;
+  --spark-name-font-size: 15px;
+  --spark-date-font-size: 12px;
+  --spark-title-font-size: 14px;
+  --spark-comment-font-size: 13px;
+}
+  #jm-floating-btn {
+    position: fixed;
+    right: 0;
+    background: var(--spark-tab-bg, #ffffff);
+    border: 1px solid rgba(0,0,0,0.1);
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    z-index: 9000;
+    box-shadow: -3px 0 12px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
+  }
+  
+
+  .jm-star-icon { font-size: 13px; line-height: 1; }
+  .jm-star-icon.filled { color: var(--spark-tab-star, #f5a623);}
+  .jm-star-icon.empty { color: #d1d5db; }
+  #jm-avg-label { font-size: 12px; font-weight: 600; color: var(--spark-tab-text, #111827); margin-top: 2px; }
+  .jm-tab-text {
+    font-size: var(--spark-tab-text-size); font-weight: 700;
+    color: var(--spark-tab-text, #111827);
+    writing-mode: vertical-rl; text-orientation: mixed;
+    letter-spacing: 0.5px; line-height: 1;
+  }
+  .jm-tab-count { font-size: var(--spark-tab-text-size); font-weight: 600; color: var(--spark-tab-text, #111827); }
+
+  #jm-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+  }
+  #jm-modal-overlay.jm-open { display: flex; }
+
+  #jm-modal-box {
+    background: var(--spark-modal-bg, #ffffff);
+    border-radius: 14px;
+    width: 92%;
+    max-width: var(--spark-popup-width);
+    max-height: 82vh;
+    overflow-y: auto;
+    padding: 24px;
+    position: relative;
+    animation: jmSlideUp 0.25s ease;
+  }
+  @keyframes jmSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  #jm-close-btn {
+    position: absolute;
+    top: 14px; right: 16px;
+    background: none; border: none;
+    font-size: 20px; cursor: pointer;
+    color: #6b7280; line-height: 1;
+    padding: 4px 8px;
+  }
+  #jm-close-btn:hover { color: #374151; }
+
+  .jm-modal-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--spark-modal-text, #111827);
+    margin: 0 0 20px 0;
+    padding-right: 24px;
+  }
+
+  .jm-summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+
+  .jm-big-rating {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--spark-modal-text, #111827);
+    line-height: 1;
+  }
+
+  .jm-total {
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 6px;
+  }
+  .jm-rating-bars { margin: 20px 0; }
+
+  .jm-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .jm-bar-label {
+    min-width: 42px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--spark-modal-text, #111827);
+  }
+
+  .jm-bar-track-wrapper {
+    flex: 1;
+    position: relative;
+  }
+
+  /* Gray Background Track */
+  .jm-bar-track {
+    width: 100%;
+    height: 10px;
+    background-color: #e5e7eb;
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+    display: block;
+  }
+
+  /* Modal Accent Fill */
+  .jm-bar-fill {
+    height: 100%;
+    background-color: var(--spark-modal-accent, #008060);
+    border-radius: 5px;
+    width: 0%;
+    transition: width 0.6s ease-in-out;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  .jm-bar-stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 85px;
+    justify-content: flex-end;
+  }
+
+  .jm-bar-percentage {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--spark-modal-text, #111827);
+    min-width: 45px;
+    text-align: right;
+  }
+
+  .jm-bar-count {
+    font-size: 12px;
+    color: #6b7280;
+    min-width: 35px;
+    text-align: right;
+  }
+
+  .jm-divider {
+    border: none;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    margin: 24px 0 20px;
+  }
+  .jm-review-item {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+  .jm-review-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .jm-reviewer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .jm-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--spark-modal-accent, #008060);
+    opacity: 0.85;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .jm-reviewer-name {
+    font-size: var(--spark-name-font-size);
+    font-weight: 600;
+    color: var(--spark-modal-text, #111827);
+  }
+
+  .jm-review-meta {
+    font-size: var(--spark-date-font-size);
+    color: #9ca3af;
+    margin-top: 3px;
+  }
+
+  .jm-review-title {
+    font-size: var(--spark-title-font-size);
+    font-weight: 600;
+    color: var(--spark-modal-text, #111827);
+    margin: 10px 0 5px;
+  }
+
+  .jm-review-text {
+    font-size: var(--spark-comment-font-size);
+    color: #4b5563;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .jm-product-badge {
+    font-size: 11px;
+    background: rgba(0, 0, 0, 0.05);
+    padding: 4px 12px;
+    border-radius: 20px;
+    color: #6b7280;
+    margin-bottom: 10px;
+    display: inline-block;
+  }
+
+  /* PUBLIC REPLY */
+  .jm-reply-block {
+    margin-top: 10px;
+    background: rgba(0, 0, 0, 0.04);
+    border-left: 3px solid var(--spark-modal-accent, #008060);
+    border-radius: 0 6px 6px 0;
+    padding: 8px 12px;
+  }
+
+  .jm-reply-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--spark-modal-text, #111827);
+    opacity: 0.7;
+    margin-bottom: 3px;
+  }
+
+  .jm-reply-text {
+    font-size: 12px;
+    color: #4b5563;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .jm-review-card {
+    border: 1px solid #e5e7eb; border-radius: 10px;
+    padding: 14px; margin-bottom: 10px; background: #fafafa;
+  }
+  .jm-review-align { padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .jm-review-align:last-child { border-bottom: none; }
+  .jm-align-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .jm-slider-container {
+    display: flex; gap: 10px; overflow-x: auto;
+    scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px;
+  }
+  .jm-slider-container::-webkit-scrollbar { display: none; }
+  .jm-slider-card {
+    flex: 0 0 85%; background: #fafafa;
+    border: 1px solid #e5e7eb; border-radius: 10px;
+    padding: 14px; scroll-snap-align: start;
+  }
+  .jm-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .jm-search-wrap { flex: 1; min-width: 120px; position: relative; }
+
+  .jm-search-input {
+    width: 100%;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 13px;
+    outline: none;
+    background: #fafafa;
+    color: #111827;
+    transition: border-color 0.15s;
+  }
+  .jm-search-input:focus { border-color: var(--spark-modal-accent, #008060); background: #fff; }
+
+  .jm-filter-wrap { position: relative; }
+
+  .jm-filter-btn, .jm-sort-select {
+    height: 34px;
+    padding: 0 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    background: #fafafa;
+    font-size: 13px;
+    color: #374151;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .jm-filter-btn:hover, .jm-sort-select:hover { border-color: #9ca3af; }
+  .jm-filter-btn.active { border-color: var(--spark-modal-accent, #008060); background: #f0fdf4; }
+
+  .jm-filter-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 10px 14px;
+    z-index: 100;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    min-width: 160px;
+  }
+  .jm-filter-panel.open { display: block; }
+
+  .jm-filter-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+    font-size: 13px;
+    color: #374151;
+    cursor: pointer;
+  }
+  .jm-filter-option input[type="radio"] { accent-color: var(--spark-modal-accent, #008060); }
+  .jm-filter-option.selected { font-weight: 600; color: var(--spark-modal-accent, #008060); }
+  .jm-review-images {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .jm-review-img {
+    display: block;
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid #e5e7eb;
+    background: #f3f4f6;
+  }
+
+  .jm-review-video {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 10px;
+    color: var(--spark-modal-accent, #008060);
+    background: rgba(0, 128, 96, 0.08);
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .jm-review-video:hover {
+    background: rgba(0, 128, 96, 0.14);
+    text-decoration: none;
+  }
+  .jm-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .jm-page-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid #e5e7eb;
+    background: #fafafa;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #374151;
+    transition: all 0.15s;
+  }
+  .jm-page-btn:hover { border-color: var(--spark-modal-accent, #008060); }
+  .jm-page-btn.active { background: var(--spark-modal-accent, #008060); border-color: var(--spark-modal-accent, #008060); color: white; font-weight: 700; }
+  .jm-page-btn.disabled { opacity: 0.35; cursor: default; pointer-events: none; }
+  .jm-page-ellipsis { font-size: 13px; color: #9ca3af; padding: 0 4px; }
+
+  .jm-write-btn {
+    width: 100%; margin-top: 16px; border: none; border-radius: 8px;
+    font-weight: 600; cursor: pointer; transition: opacity 0.15s;
+    background: var(--spark-write-btn-bg, var(--spark-modal-accent, #008060));
+    color: var(--spark-write-btn-text);
+  }
+  .jm-write-btn:hover { opacity: 0.88; }
+
+  @media (max-width: 1023px) {
+    #jm-floating-btn,
+    #jm-modal-overlay { display: none !important; }
+  }
+
+  .jm-loading {
+    text-align: center;
+    padding: 40px;
+    color: #9ca3af;
+    font-size: 14px;
+  }
+
+  .jm-error {
+    text-align: center;
+    padding: 30px;
+    color: #ef4444;
+    font-size: 13px;
+  }
+
+  .jm-no-reviews {
+    text-align: center;
+    padding: 30px;
+    color: #9ca3af;
+    font-size: 13px;
+  }
+
+#jm-review-widget.jm-position-top #jm-floating-btn { top: 20%; }
+#jm-review-widget.jm-position-bottom #jm-floating-btn { bottom: 20%; }
+#jm-review-widget.jm-position-middle #jm-floating-btn { top: 50%; transform: translateY(-50%); }
+#jm-review-widget.jm-position-middle #jm-floating-btn:hover { transform: translateY(-50%) translateX(-3px); }
+#jm-review-widget:not(.jm-position-middle) #jm-floating-btn:hover { transform: translateX(-3px); }
+#jm-review-widget.jm-position-middle .jm-label-vertical { transform: translateY(-50%) rotate(180deg); }
+#jm-review-widget:not(.jm-position-middle) .jm-label-vertical { transform: rotate(180deg); }
+#jm-review-widget.jm-write-btn-size-small .jm-write-btn { padding: 8px 14px; font-size: 12px; }
+#jm-review-widget.jm-write-btn-size-medium .jm-write-btn { padding: 11px 18px; font-size: 14px; }
+#jm-review-widget.jm-write-btn-size-large .jm-write-btn { padding: 14px 22px; font-size: 15px; }
+@media (max-width: 768px) { #jm-review-widget.jm-hide-mobile #jm-floating-btn, #jm-review-widget.jm-hide-mobile #jm-modal-overlay { display: none !important; } }
+
+
+

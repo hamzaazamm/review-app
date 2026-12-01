@@ -1,0 +1,9 @@
+/*
+  app/styles/app.css
+  Global styles for Spark Reviews admin app.
+
+  Convention:
+  - Polaris design tokens are the primary styling mechanism.
+  - Use <s-box padding="..."> and Polaris spacing tokens before adding custom CSS.
+  - Add custom styles here only when Polaris tokens cannot achieve the result.
+*/

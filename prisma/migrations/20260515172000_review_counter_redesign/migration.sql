@@ -1,0 +1,3 @@
+ALTER TABLE "WidgetSettings" ADD COLUMN IF NOT EXISTS "showRatingNumber" BOOLEAN;
+ALTER TABLE "WidgetSettings" ADD COLUMN IF NOT EXISTS "showStars" BOOLEAN;
+ALTER TABLE "WidgetSettings" ADD COLUMN IF NOT EXISTS "showReviewCount" BOOLEAN;

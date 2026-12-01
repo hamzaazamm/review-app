@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200">
+  <defs>
+    <path id="s" d="M0-11 2.7-3.8 10.5-3.4 4.4 1.4 6.5 8.9 0 4.6-6.5 8.9-4.4 1.4-10.5-3.4-2.7-3.8Z"/>
+  </defs>
+
+  <rect width="400" height="200" fill="#f6f6f7"/>
+
+  <!-- Center card -->
+  <rect x="60" y="18" width="280" height="164" rx="10" fill="#fff" stroke="#e1e3e5" stroke-width="1"/>
+
+  <!-- Label above count -->
+  <text x="200" y="52" font-size="11" fill="#8c9196" text-anchor="middle" font-family="sans-serif" letter-spacing="1">TOTAL REVIEWS</text>
+
+  <!-- Large count -->
+  <text x="200" y="110" font-size="54" font-weight="700" fill="#202223" text-anchor="middle" font-family="-apple-system,sans-serif">2,847</text>
+
+  <!-- Stars row -->
+  <use href="#s" transform="translate(148,140)" fill="#f5a623"/>
+  <use href="#s" transform="translate(172,140)" fill="#f5a623"/>
+  <use href="#s" transform="translate(196,140)" fill="#f5a623"/>
+  <use href="#s" transform="translate(220,140)" fill="#f5a623"/>
+  <use href="#s" transform="translate(244,140)" fill="#f5a623"/>
+
+  <!-- Average rating text -->
+  <text x="200" y="172" font-size="11" fill="#6d7175" text-anchor="middle" font-family="sans-serif">Avg. rating 4.8 across all products</text>
+</svg>

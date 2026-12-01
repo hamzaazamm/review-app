@@ -1,0 +1,184 @@
+{% assign product_with_metafields = product.metafields['$app:spark-reviews'] %}
+{% assign product_status_metafield = product_with_metafields.status %}
+
+{% assign widget_behavior = shop.metafields['$app:spark-reviews']['widget_behavior_write_a_review'] %}
+{% assign widget_styles = shop.metafields['$app:spark-reviews']['widget_styles_write_a_review'] %}
+
+{% assign button_text = widget_behavior.value.buttonText | default: 'Write a Review' %}
+{% assign modal_title = widget_behavior.value.modalTitle | default: 'Write a Review' %}
+{% assign submit_text = widget_behavior.value.submitButtonText | default: 'Submit Review' %}
+{% assign cancel_text = widget_behavior.value.cancelButtonText | default: 'Cancel' %}
+{% assign success_message = widget_behavior.value.successMessage | default: 'Thank you! Your review has been submitted.' %}
+{% assign error_message = widget_behavior.value.errorMessage | default: 'Something went wrong. Please try again.' %}
+{% assign consent_text = widget_behavior.value.consentText | default: 'I confirm this review is based on my own experience.' %}
+{% assign max_images = widget_behavior.value.maxImages | default: 5 %}
+{% assign min_review_length = widget_behavior.value.minReviewLength | default: 1 %}
+{% assign auto_close_delay = widget_behavior.value.autoCloseDelay | default: 2000 %}
+{% assign modal_size = widget_behavior.value.modalSize | default: 'default' %}
+{% assign modal_custom_width = widget_behavior.value.modalCustomWidth | default: 560 %}
+{% assign button_width = widget_behavior.value.buttonWidth | default: 'full' %}
+{% assign button_alignment = widget_behavior.value.buttonAlignment | default: 'center' %}
+{% assign button_margin_left = widget_behavior.value.buttonMarginLeft | default: 0 %}
+{% assign button_margin_right = widget_behavior.value.buttonMarginRight | default: 0 %}
+{% assign success_bg_color = widget_behavior.value.successBgColor | default: '#f0fdf4' %}
+{% assign success_text_color = widget_behavior.value.successTextColor | default: '#166534' %}
+{% assign success_font_size = widget_behavior.value.successFontSize | default: 13 %}
+{% assign error_bg_color = widget_behavior.value.errorBgColor | default: '#fef2f2' %}
+{% assign error_text_color = widget_behavior.value.errorTextColor | default: '#991b1b' %}
+{% assign error_font_size = widget_behavior.value.errorFontSize | default: 13 %}
+
+{% if widget_behavior.value.showTitle == false %}{% assign show_title = false %}{% else %}{% assign show_title = true %}{% endif %}
+{% if widget_behavior.value.requireTitle == true %}{% assign require_title = true %}{% else %}{% assign require_title = false %}{% endif %}
+{% if widget_behavior.value.showVideoUrl == false %}{% assign show_video_url = false %}{% else %}{% assign show_video_url = true %}{% endif %}
+{% if widget_behavior.value.allowImages == false %}{% assign allow_images = false %}{% else %}{% assign allow_images = true %}{% endif %}
+{% if widget_behavior.value.requireConsent == true %}{% assign require_consent = true %}{% else %}{% assign require_consent = false %}{% endif %}
+{% if widget_behavior.value.enableHoneypot == false %}{% assign enable_honeypot = false %}{% else %}{% assign enable_honeypot = true %}{% endif %}
+{% if widget_behavior.value.autoCloseOnSuccess == false %}{% assign auto_close = false %}{% else %}{% assign auto_close = true %}{% endif %}
+
+{% assign primary_color = widget_styles.value.primaryColor | default: '#008060' %}
+{% assign button_text_color = widget_styles.value.buttonTextColor | default: '#ffffff' %}
+{% assign text_color = widget_styles.value.textColor | default: '#1a1a1a' %}
+{% assign bg_color = widget_styles.value.bgColor | default: '#ffffff' %}
+{% assign border_color = widget_styles.value.borderColor | default: '#e1e3e5' %}
+{% assign input_border_color = widget_styles.value.inputBorderColor | default: '#d1d5db' %}
+{% assign star_color = widget_styles.value.starColor | default: primary_color %}
+{% assign border_radius = widget_styles.value.borderRadius | default: 8 %}
+
+{% if product_status_metafield.value == 'inactive' %}
+  <!-- Review widget is disabled for this product -->
+{% else %}
+
+<div
+  id="review-widget-{{ section.id }}"
+  class="review-widget-container review-widget-container--{{ button_alignment }} review-widget-container--{{ button_width }} rw-modal-size-{{ modal_size }}"
+  data-section-id="{{ section.id }}"
+  data-product-id="{{ product.id }}"
+  data-shop="{{ shop.permanent_domain }}"
+  data-show-title="{{ show_title }}"
+  data-require-title="{{ require_title }}"
+  data-show-video-url="{{ show_video_url }}"
+  data-allow-images="{{ allow_images }}"
+  data-max-images="{{ max_images }}"
+  data-min-review-length="{{ min_review_length }}"
+  data-require-consent="{{ require_consent }}"
+  data-enable-honeypot="{{ enable_honeypot }}"
+  data-auto-close="{{ auto_close }}"
+  data-auto-close-delay="{{ auto_close_delay }}"
+  data-submit-text="{{ submit_text | escape }}"
+  data-success-message="{{ success_message | escape }}"
+  data-error-message="{{ error_message | escape }}"
+  style="--spark-wr-primary: {{ primary_color }}; --spark-wr-button-text: {{ button_text_color }}; --spark-wr-text: {{ text_color }}; --spark-wr-bg: {{ bg_color }}; --spark-wr-border: {{ border_color }}; --spark-wr-input-border: {{ input_border_color }}; --spark-wr-star: {{ star_color }}; --spark-wr-radius: {{ border_radius }}px; --spark-wr-btn-ml: {{ button_margin_left }}px; --spark-wr-btn-mr: {{ button_margin_right }}px; --spark-wr-modal-max: {{ modal_custom_width }}px; --spark-wr-success-bg: {{ success_bg_color }}; --spark-wr-success-text: {{ success_text_color }}; --spark-wr-success-size: {{ success_font_size }}px; --spark-wr-error-bg: {{ error_bg_color }}; --spark-wr-error-text: {{ error_text_color }}; --spark-wr-error-size: {{ error_font_size }}px;"
+>
+  <button type="button" class="review-widget-trigger-btn" id="rw-toggle-{{ section.id }}">
+    {{ button_text }}
+  </button>
+
+  <div class="rw-modal-overlay" id="rw-modal-{{ section.id }}" aria-hidden="true">
+    <div class="rw-modal-container" role="dialog" aria-modal="true" aria-labelledby="rw-modal-title-{{ section.id }}">
+      <div class="rw-modal-header">
+        <h3 class="rw-modal-title" id="rw-modal-title-{{ section.id }}">{{ modal_title }}</h3>
+        <button type="button" class="rw-modal-close" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="rw-modal-body">
+        <input type="hidden" name="product_id" value="{{ product.id }}" id="rw-product-id-{{ section.id }}" />
+        <input type="hidden" name="product_title" value="{{ product.title | escape }}" id="rw-product-title-{{ section.id }}" />
+        <input type="hidden" name="shop" value="{{ shop.permanent_domain }}" id="rw-shop-{{ section.id }}" />
+
+        <form id="rw-review-form-{{ section.id }}">
+          {% if enable_honeypot %}
+            <div class="rw-honeypot" aria-hidden="true">
+              <label>Company</label>
+              <input type="text" name="company" id="rw-company-{{ section.id }}" tabindex="-1" autocomplete="off" />
+            </div>
+          {% endif %}
+
+          <div class="rw-form-grid">
+            <div class="rw-form-group">
+              <label class="rw-label">Your Name <span class="rw-required">*</span></label>
+              <input type="text" name="name" class="rw-input" id="rw-name-{{ section.id }}" placeholder="e.g. John Smith" />
+              <span class="rw-field-error" id="rw-name-error-{{ section.id }}"></span>
+            </div>
+
+            <div class="rw-form-group">
+              <label class="rw-label">Email Address <span class="rw-required">*</span></label>
+              <input type="email" name="email" class="rw-input" id="rw-email-{{ section.id }}" placeholder="your@email.com" />
+              <span class="rw-field-error" id="rw-email-error-{{ section.id }}"></span>
+            </div>
+          </div>
+
+          {% if show_title %}
+            <div class="rw-form-group">
+              <label class="rw-label">Review Title {% if require_title %}<span class="rw-required">*</span>{% else %}<span class="rw-optional">(optional)</span>{% endif %}</label>
+              <input type="text" name="title" class="rw-input" id="rw-title-{{ section.id }}" placeholder="e.g. Great product!" />
+              <span class="rw-field-error" id="rw-title-error-{{ section.id }}"></span>
+            </div>
+          {% endif %}
+
+          <div class="rw-form-group">
+            <label class="rw-label">Rating <span class="rw-required">*</span></label>
+            <div class="rw-stars" id="rw-stars-{{ section.id }}">
+              {% for i in (1..5) %}<button type="button" class="rw-star" data-value="{{ i }}" aria-label="{{ i }} stars">&#9733;</button>{% endfor %}
+            </div>
+            <input type="hidden" name="rating" id="rw-rating-{{ section.id }}" />
+            <span class="rw-field-error" id="rw-rating-error-{{ section.id }}"></span>
+          </div>
+
+          <div class="rw-form-group">
+            <label class="rw-label">Your Review <span class="rw-required">*</span></label>
+            <textarea name="comment" class="rw-textarea" id="rw-comment-{{ section.id }}" placeholder="Share your experience..." rows="4"></textarea>
+            <span class="rw-field-error" id="rw-comment-error-{{ section.id }}"></span>
+          </div>
+
+          {% if allow_images %}
+            <div class="rw-form-group">
+              <label class="rw-label">Photos <span class="rw-optional">(optional, up to {{ max_images }})</span></label>
+              <input type="file" name="images" class="rw-input rw-file-input" id="rw-images-{{ section.id }}" accept="image/*" multiple />
+              <span class="rw-field-error" id="rw-images-error-{{ section.id }}"></span>
+            </div>
+          {% endif %}
+
+          {% if show_video_url %}
+            <div class="rw-form-group">
+              <label class="rw-label">Video URL <span class="rw-optional">(optional)</span></label>
+              <input type="url" name="url" class="rw-input" id="rw-url-{{ section.id }}" placeholder="https://youtube.com/..." />
+            </div>
+          {% endif %}
+
+          {% if require_consent %}
+            <div class="rw-consent-row">
+              <input type="checkbox" id="rw-consent-{{ section.id }}" />
+              <label for="rw-consent-{{ section.id }}">{{ consent_text }}</label>
+            </div>
+            <span class="rw-field-error" id="rw-consent-error-{{ section.id }}"></span>
+          {% endif %}
+        </form>
+      </div>
+
+      <div class="rw-modal-footer">
+        <button type="button" class="rw-cancel-btn">{{ cancel_text }}</button>
+        <button type="button" class="rw-submit-btn">{{ submit_text }}</button>
+      </div>
+
+      <div class="rw-success" id="rw-success-{{ section.id }}" hidden>{{ success_message }}</div>
+      <div class="rw-error-banner" id="rw-error-{{ section.id }}" hidden>{{ error_message }}</div>
+    </div>
+  </div>
+</div>
+
+{% endif %}
+
+{% schema %}
+{
+  "name": "Write a Review",
+  "target": "section",
+  "stylesheet": "write-review.css",
+  "javascript": "write-review.js",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Adds a Write a Review button inside the product information section"
+    }
+  ]
+}
+{% endschema %}

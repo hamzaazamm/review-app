@@ -1,0 +1,60 @@
+.spark-rw {
+    font-family: var(--spark-rw-font), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--spark-rw-text);
+    background: var(--spark-rw-bg);
+    padding: 24px;
+  }
+  .spark-rw .spark-rw__header { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; margin-bottom: 20px; }
+  .spark-rw .spark-rw__title { margin: 0 0 8px; font-size: clamp(24px, 3vw, 34px); line-height: 1.15; }
+  .spark-rw .spark-rw__stars { display: flex; gap: 2px; }
+  /* Summary box — matches preview: big score + stars + "Based on N reviews" */
+  .spark-rw .spark-rw__summary { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--spark-rw-border); border-radius: var(--spark-rw-radius); background: #fff; }
+  .spark-rw .spark-rw__score { font-size: 36px; font-weight: 800; line-height: 1; flex-shrink: 0; }
+  .spark-rw .spark-rw__total { color: #6b7280; font-size: 13px; margin-top: 4px; }
+  /* Breakdown bars */
+  .spark-rw .spark-rw__breakdown { border: 1px solid var(--spark-rw-border); border-radius: var(--spark-rw-radius); padding: 14px; margin-bottom: 18px; background: #fff; }
+  .spark-rw .spark-rw__breakdown-row { display: grid; grid-template-columns: 58px 1fr 42px; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+  .spark-rw .spark-rw__breakdown-row:last-child { margin-bottom: 0; }
+  .spark-rw .spark-rw__breakdown-track { height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+  .spark-rw .spark-rw__breakdown-fill { display: block; width: 0; height: 100%; background: var(--spark-rw-primary, #008060); border-radius: 999px; transition: width 0.5s ease; }
+  .spark-rw .spark-rw__controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  .spark-rw .spark-rw__search, .spark-rw .spark-rw__select { border: 1px solid var(--spark-rw-border); background: #fff; border-radius: 999px; padding: 10px 14px; color: #374151; }
+  .spark-rw .spark-rw__search { flex: 1; min-width: 180px; }
+  .spark-rw .spark-rw__loading, .spark-rw .spark-rw__empty, .spark-rw .spark-rw__error { padding: 32px; text-align: center; background: #f8fafc; border-radius: var(--spark-rw-radius); color: #64748b; }
+  .spark-rw .spark-rw__reviews-wrap { position: relative; }
+  .spark-rw .spark-rw__reviews-wrap--carousel.spark-rw__reviews-wrap--has-arrows { display: grid; grid-template-columns: 42px minmax(0, 1fr) 42px; gap: 12px; align-items: center; }
+  .spark-rw .spark-rw__reviews { gap: var(--spark-rw-gap); }
+  .spark-rw .spark-rw__reviews--grid { display: grid; grid-template-columns: repeat(var(--spark-rw-columns), minmax(0, 1fr)); }
+  .spark-rw .spark-rw__reviews--list { display: grid; grid-template-columns: 1fr; }
+  .spark-rw .spark-rw__reviews--carousel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .spark-rw .spark-rw__reviews--carousel::-webkit-scrollbar { display: none; }
+  .spark-rw .spark-rw__reviews--carousel .spark-rw__card { flex: 0 0 calc((100% / var(--spark-rw-columns)) - var(--spark-rw-gap)); min-width: 280px; scroll-snap-align: start; }
+  .spark-rw .spark-rw__arrow { width: 38px; height: 38px; border: none; border-radius: 999px; background: var(--spark-rw-primary, #008060); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 8px 18px rgba(0,0,0,.16); }
+  .spark-rw .spark-rw__arrow[disabled] { opacity: .35; cursor: not-allowed; box-shadow: none; }
+  .spark-rw .spark-rw__card { background: #fff; border: 1px solid var(--spark-rw-border); border-radius: var(--spark-rw-radius); padding: 18px; }
+  .spark-rw .spark-rw__card--minimal { border-color: transparent; border-bottom-color: var(--spark-rw-border); border-radius: 0; }
+  .spark-rw .spark-rw__card--bordered { border-width: 2px; }
+  .spark-rw .spark-rw__card-stars { display: flex; gap: 2px; margin-bottom: 10px; }
+  .spark-rw .spark-rw__card-meta, .spark-rw .spark-rw__card-submeta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; color: #6b7280; font-size: 13px; margin-bottom: 8px; }
+  .spark-rw .spark-rw__verified { color: #047857; background: #ecfdf5; border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
+  .spark-rw .spark-rw__product { color: var(--spark-rw-primary, #008060); }
+  .spark-rw .spark-rw__card h3 { margin: 8px 0 6px; font-size: 16px; }
+  .spark-rw .spark-rw__card p { margin: 0; color: #4b5563; line-height: 1.5; }
+  .spark-rw .spark-rw__media { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .spark-rw .spark-rw__media img { display: block; width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--spark-rw-border); background: #f3f4f6; }
+  .spark-rw .spark-rw__video { display: inline-flex; margin-top: 12px; color: var(--spark-rw-primary, #008060); font-size: 13px; font-weight: 700; text-decoration: none; }
+  .spark-rw .spark-rw__video:hover { text-decoration: underline; }
+  .spark-rw .spark-rw__reply { margin-top: 12px; padding: 10px 12px; border-left: 3px solid var(--spark-rw-primary, #008060); background: #f8fafc; border-radius: 0 8px 8px 0; }
+  .spark-rw .spark-rw__reply strong { display: block; font-size: 12px; color: var(--spark-rw-primary, #008060); margin-bottom: 4px; }
+  .spark-rw .spark-rw__pagination { display: flex; justify-content: center; gap: 6px; margin-top: 18px; }
+  .spark-rw .spark-rw__page { width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--spark-rw-border); background: #fff; color: #374151; cursor: pointer; }
+  .spark-rw .spark-rw__page.active { background: var(--spark-rw-primary, #008060); color: #fff; border-color: var(--spark-rw-primary, #008060); }
+  .spark-rw .spark-rw__page[disabled] { opacity: .45; cursor: not-allowed; }
+  @media (max-width: 760px) {
+    .spark-rw .spark-rw__header { flex-direction: column; }
+    .spark-rw .spark-rw__summary { align-self: flex-start; }
+    .spark-rw .spark-rw__reviews--grid { grid-template-columns: 1fr; }
+    .spark-rw .spark-rw__reviews-wrap--carousel.spark-rw__reviews-wrap--has-arrows { grid-template-columns: 34px minmax(0, 1fr) 34px; gap: 8px; }
+    .spark-rw .spark-rw__arrow { width: 32px; height: 32px; }
+    .spark-rw .spark-rw__reviews--carousel .spark-rw__card { flex-basis: 85%; }
+  }
